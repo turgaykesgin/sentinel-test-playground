@@ -1,5 +1,5 @@
 "use strict";
-// All state is in this page's memory. No network, browser storage, or real auth.
+// Bütün durum yalnız sayfa belleğindedir; ağ, kalıcı storage veya gerçek auth yoktur.
 const byId = (id) => document.getElementById(id);
 const on = (id, event, handler) => byId(id)?.addEventListener(event, handler);
 const message = (id, text) => { byId(id).textContent = text; };
@@ -16,7 +16,7 @@ on("login-email", "input", () => byId("login-email").setCustomValidity(""));
 on("login-form", "submit", (event) => {
   event.preventDefault();
   if (!syntheticEmail(byId("login-email"))) return;
-  // Do not copy, persist, log or transmit password input; clear immediately.
+  // Parola girdisi kopyalanmaz, saklanmaz, loglanmaz veya iletilmez; hemen temizlenir.
   byId("login-password").value = "";
   message("login-status", "Simulation complete. No credentials were transmitted.");
 });
