@@ -55,7 +55,7 @@ support accessible automation. Static screenshots have no random data or clock.
    actual is always `Actual: amber`. This assertion must fail predictably.
 9. **Long interaction/cancellation:** click `#start-work`, assert running status,
    observe progress; click cancel, assert `Cancelled safely.`; reset →idle0.
-   For a worker cancellation scenario use navigate→click start→wait60seconds;
+   For a worker cancellation scenario use navigate→click start→wait25seconds (within Sentinel's default30-second step timeout);
    request job cancellation only after its actual running state is observed.
 10. **Screenshot:** home dashboard desktop1440×1000 and mobile390×844; async
     probe is a stable failure screenshot target. No sensitive content is present.
